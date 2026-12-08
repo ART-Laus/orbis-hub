@@ -6,7 +6,12 @@
   outputs = { self, nixpkgs }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
-      forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+      # UnRAR is unfree; the conversion catalogue needs it for .rar archives.
+      pkgsFor = system: import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
+      forAll = f: nixpkgs.lib.genAttrs systems (system: f (pkgsFor system));
 
       version = "2.5.0";
 
