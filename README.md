@@ -46,8 +46,12 @@ From a clone, with the backend on `PATH`:
 ```sh
 git clone https://github.com/ART-Laus/orbis-hub
 cd orbis-hub
+export ORBIS_HUB_BACKEND="$PWD/scripts/orbis-hub"
 quickshell -p .
 ```
+
+The clone path still needs `filee-cli` 2.5.0 (plus `yt-dlp`, `ffmpeg` and the
+format tools you use). The flake is the supported way to get all of them.
 
 ### Thunar / hotkey integration
 
@@ -83,6 +87,7 @@ Backend overrides: `FILEE_CLI`, `YTDLP`, `WLPASTE`, `HYPRCTL`.
 ```text
 orbis/       QML donut (mirrored from bar/shell/orbis)
 hub/         Python bridge + profiles (mirrored from bar/orbis-hub)
+scripts/     non-Nix backend wrapper
 config/      Theme and settings singletons for the demo host
 shell.qml    demo host with the Orbis pill
 ```
