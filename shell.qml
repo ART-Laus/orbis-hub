@@ -53,7 +53,7 @@ ShellRoot {
         command: [Theme.orbisHubBackend, "quick", "--out", Theme.orbisContextPath]
         stderr: StdioCollector { }
 
-        onExited: function (code) {
+        onExited: function (code, status) {
             if (code === 0)
                 hub.openAtCursor();
         }

@@ -64,9 +64,8 @@ orbis-hub-open
 ```
 
 `orbis-hub-open` writes the context file and then calls the running Quickshell
-instance. Set `ORBIS_QUICKSHELL_CONFIG` to the config name you launched (for
-example `orbis-hub` when running `quickshell -c orbis-hub`) to enable the IPC
-call. Without it the context is still written and the demo pill can open it.
+instance. It targets the same `--path` as the flake host; set `ORBIS_NO_IPC=1`
+to only write the context and open it from the demo pill.
 
 ## Configuration
 

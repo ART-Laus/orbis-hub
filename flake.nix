@@ -105,11 +105,10 @@
             fi
           fi
 
-          if [ -n "''${ORBIS_QUICKSHELL_CONFIG:-}" ]; then
-            qs ipc -c "$ORBIS_QUICKSHELL_CONFIG" call orbisHub open
+          if [ "''${ORBIS_NO_IPC:-0}" != "1" ]; then
+            ${pkgs.quickshell}/bin/qs ipc -p ${self} call orbisHub open
           else
-            notify-send -a Orbis "Orbis" \
-              "Context is ready. Use the demo pill or set ORBIS_QUICKSHELL_CONFIG." || true
+            notify-send -a Orbis "Orbis" "Context is ready." || true
           fi
         '';
       };
